@@ -23,7 +23,14 @@ urlpatterns = [
     path('Bookstores/', views.Bookstore_list, name='Bookstore_list'),
     path('~Bookstores/', views.Bookstore_list_ASC, name='Bookstore_list_ASC'),
     path('Bookstore/add/', views.add_Bookstore, name="add_Bookstore"),
+    path('Bookstore/edit/<int:id>/', views.edit_Bookstore, name='edit_Bookstore'),
+    path('Bookstore/delete/<int:id>/', views.delete_Bookstore, name='delete_Bookstore'),
     path("login_Bookstore/", views.login_view_Bookstore, name="login_Bookstore"),
     path("logout_Bookstore/", views.logout_view_Bookstore, name="logout_Bookstore"),
     path("register_Bookstore/", views.register_view_Bookstore, name="register_Bookstore"),
+
+    path('cart/', views.cart_view, name="cart_view"),
+    path('cart/add/<int:Bookstore_id>/', views.cart_add, name="cart_add"),
+    path('cart/remove/<int:Bookstore_id>/', views.cart_remove, name="cart_remove"),
+    path('currency/<str:code>/', views.set_currency, name='set_currency'),
 ]

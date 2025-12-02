@@ -9,4 +9,9 @@
 <p><strong>Книг доступно: </strong> {{ Bookstore.books_available }}</p>
 <p><strong>Адрес официального сайта: </strong> {{ Bookstore.website }}</p>
 <a href="{% url 'Bookstore_list' %}">Назад к списку</a>
+<button onclick=location.href='{% url 'Bookstore_list' %}'>Назад к списку</button>
+{% if user.is_authenticated %}
+    <button onclick=location.href='{% url 'edit_Bookstore' Bookstore.id %}'>Редактировать</button>
+    <button onclick=location.href='{% url 'delete_Bookstore' Bookstore.id %}'>Удалить</button>
+{% endif %}
 {% endblock %}

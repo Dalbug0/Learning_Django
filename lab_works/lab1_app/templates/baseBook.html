@@ -6,21 +6,29 @@
     <link rel="stylesheet" href="{% static 'style.css' %}">
 </head>
 <body>
-<header>
-    <h1>Лабораторная работа 5</h1>
-    <nav>
-        {% if user.is_authenticated %}
-            <span>Добро пожаловать, {{ user.username }}</span>
-            <a href="{% url 'logout_Bookstore' %}">Выход</a>
-            <a href="{% url 'add_Bookstore' %}">Добавить Книжный магазин</a>
-        {% else %}
-            <a href="{% url 'login_Bookstore' %}">Вход</a>
-            <a href="{% url 'register_Bookstore' %}">Регистрация</a>
-        {% endif %}
-    </nav>
-</header>
-<main>
-    {% block content %}{% endblock %}
-</main>
+    <header>
+        <h1>Лабораторная работа 6</h1>
+        <nav>
+            {% if user.is_authenticated %}
+                <span>Добро пожаловать, {{ user.username }}</span>
+                <a href="{% url 'logout_Bookstore' %}">Выход</a>
+                <a href="{% url 'add_Bookstore' %}">Добавить Книжный магазин</a>
+                <a href="{% url 'cart_view' %}">Корзина</a>
+            {% else %}
+                <a href="{% url 'login_Bookstore' %}">Вход</a>
+                <a href="{% url 'register_Bookstore' %}">Регистрация</a>
+            {% endif %}
+        </nav>
+        <!-- Блок выбора валюты -->
+        <div class="currency">
+            <span>Валюта: {{ request.currency }}</span>
+            <a href="{% url 'set_currency' 'BYN' %}">BYN</a> |
+            <a href="{% url 'set_currency' 'USD' %}">USD</a> |
+            <a href="{% url 'set_currency' 'EUR' %}">EUR</a>
+        </div>        
+    </header>
+    <main>
+        {% block content %}{% endblock %}
+    </main>
 </body>
 </html>

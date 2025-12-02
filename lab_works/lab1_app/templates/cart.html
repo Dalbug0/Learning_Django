@@ -1,0 +1,15 @@
+{% extends 'baseBook.html' %}
+{% load get_item %}
+{% block title %}Корзина{% endblock %}
+{% block content %}
+<h2>Корзина</h2>
+<ul>
+    {% for bookstore in Bookstores %}
+        <li>{{ bookstore.name }} — количество: {{ cart|get_item:bookstore.id }}
+        <a href="{% url 'cart_remove' bookstore.id %}">Удалить</a></li>
+    {% empty %}
+        <li>Корзина пуста</li>
+    {% endfor %}
+</ul>
+<a href="{% url 'Bookstore_list' %}">Назад к списку</a>
+{% endblock %}
