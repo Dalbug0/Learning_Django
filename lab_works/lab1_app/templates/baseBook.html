@@ -1,0 +1,26 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{% block title %}Книжные магазины{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+<header>
+    <h1>Лабораторная работа 5</h1>
+    <nav>
+        {% if user.is_authenticated %}
+            <span>Добро пожаловать, {{ user.username }}</span>
+            <a href="{% url 'logout_Bookstore' %}">Выход</a>
+            <a href="{% url 'add_Bookstore' %}">Добавить Книжный магазин</a>
+        {% else %}
+            <a href="{% url 'login_Bookstore' %}">Вход</a>
+            <a href="{% url 'register_Bookstore' %}">Регистрация</a>
+        {% endif %}
+    </nav>
+</header>
+<main>
+    {% block content %}{% endblock %}
+</main>
+</body>
+</html>

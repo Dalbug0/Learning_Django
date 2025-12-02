@@ -1,0 +1,36 @@
+{% extends 'baseBook.html' %}
+
+{% block title %}Список книжных магазинов{% endblock %}
+
+{% block content %}
+<h2>Книжные магазины</h2>
+
+<label for="sort">Сортировать по:</label>
+<select id="sort" onchange="changeSort(this.value)">
+    <option value="">-- выберите --</option>
+    <option value="asc">По возрастанию даты открытия</option>
+    <option value="desc">По убыванию даты открытия</option>
+</select>
+
+<script>
+    function changeSort(value) {
+        if (value === "desc") {
+            window.location.href = "http://127.0.0.1:8000/Bookstores/";
+        } else if (value === "asc") {
+            window.location.href = "http://127.0.0.1:8000/~Bookstores/";
+        }
+    }
+</script>
+
+<ul>
+    {% for Bookstore in Bookstores %}
+        <li>
+            <a href="{% url 'Bookstore_detail' Bookstore.id %}">
+                {{ Bookstore.name }} ({{ Bookstore.opening_year }})
+            </a>
+        </li>
+    {% empty %}
+        <li>Книжных магазинов пока нет</li>
+    {% endfor %}
+</ul>
+{% endblock %}

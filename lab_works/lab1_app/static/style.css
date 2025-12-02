@@ -1,0 +1,151 @@
+/* Общие стили */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #2d3748;
+    min-height: 100vh;
+}
+
+/* Шапка */
+header {
+    background: rgba(255, 255, 255, 0.95);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    padding: 25px 20px;
+    text-align: center;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2.5em;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+
+nav {
+    margin-top: 15px;
+}
+
+nav a {
+    color: #4a5568;
+    text-decoration: none;
+    margin: 0 20px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    padding: 8px 16px;
+    border-radius: 20px;
+}
+  
+nav a:hover {
+    color: #667eea;
+    background: rgba(102, 126, 234, 0.1);
+    transform: translateY(-2px);
+}
+  
+/* Основной контент */
+main {
+    padding: 40px;
+    max-width: 800px;
+    margin: 40px auto;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.3);
+}
+  
+/* Формы */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+  
+form input[type="text"],
+form input[type="password"],
+form input[type="email"],
+form input[type="number"],
+form select,
+form textarea {
+    padding: 16px;
+    margin-bottom: 0;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    background: #f8fafc;
+}
+
+form input:focus,
+form select:focus,
+form textarea:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    outline: none;
+    background: white;
+    transform: translateY(-2px);
+}
+
+/* Кнопка */
+form button {
+    padding: 16px 32px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+}
+
+button:hover,
+form button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+}
+
+/* Сообщения об ошибках */
+.errorlist {
+    color: #e53e3e;
+    margin-bottom: 20px;
+    list-style: none;
+    padding-left: 0;
+    background: #fed7d7;
+    padding: 12px;
+    border-radius: 8px;
+    border-left: 4px solid #e53e3e;
+}
+
+.errorlist li {
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+/* Адаптивность */
+@media (max-width: 600px) {
+    main {
+        padding: 30px 20px;
+        margin: 20px;
+        border-radius: 16px;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 8px 12px;
+        padding: 6px 12px;
+    }
+
+    header h1 {
+        font-size: 2em;
+    }
+}

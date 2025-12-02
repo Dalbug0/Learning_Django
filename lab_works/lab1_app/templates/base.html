@@ -1,0 +1,26 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{% block title %}Фильмы{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+<header>
+    <h1>Лабораторная работа 5</h1>
+    <nav>
+        {% if user.is_authenticated %}
+            <span>Вы вошли как {{ user.username }}</span>
+            <a href="{% url 'logout' %}">Выход</a>
+            <a href="{% url 'add_movie' %}">Добавить фильм</a>
+        {% else %}
+            <a href="{% url 'login' %}">Вход</a>
+            <a href="{% url 'register' %}">Регистрация</a>
+        {% endif %}
+    </nav>
+</header>
+<main>
+    {% block content %}{% endblock %}
+</main>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{% extends 'baseBook.html' %}
+
+{% block title %}{{ Bookstore.name }}{% endblock %}
+
+{% block content %}
+<h1>{{ Bookstore.name }}</h1>
+<p><strong>Адрес:</strong> {{ Bookstore.location }}</p>
+<p><strong>Дата открытия: </strong> {{ Bookstore.opening_year }}</p>
+<p><strong>Книг доступно: </strong> {{ Bookstore.books_available }}</p>
+<p><strong>Адрес официального сайта: </strong> {{ Bookstore.website }}</p>
+<a href="{% url 'Bookstore_list' %}">Назад к списку</a>
+{% endblock %}

@@ -1,0 +1,5 @@
+db_sqlite3
+__pycache__
+*.pyc
+lab_works/db.sqlite3
+lab_works/lab_1app/db.sqlite3
