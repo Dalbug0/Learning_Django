@@ -1,6 +1,13 @@
 from django.urls import path
 from . import views
 
+from rest_framework.routers import DefaultRouter
+from .views_api import BookstoreViewSet
+
+
+router = DefaultRouter()
+router.register(r'api/Bookstores', BookstoreViewSet)
+
 urlpatterns = [
     path('movie/<int:id>/', views.movie_detail, name='movie_detail'),
     path('movie/<int:id>/json/', views.movie_json, name='movie_json'),
@@ -34,3 +41,5 @@ urlpatterns = [
     path('cart/remove/<int:Bookstore_id>/', views.cart_remove, name="cart_remove"),
     path('currency/<str:code>/', views.set_currency, name='set_currency'),
 ]
+
+urlpatterns += router.urls
